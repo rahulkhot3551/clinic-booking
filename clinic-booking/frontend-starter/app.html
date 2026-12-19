@@ -1,0 +1,11 @@
+<main>
+  <h1>Clinic Booking</h1>
+  @if (health(); as h) {
+    <p>API: {{ h.status }} · database time {{ h.databaseTime }} · migrations applied: {{ h.migrationsApplied }}</p>
+  } @else if (error()) {
+    <p>{{ error() }}</p>
+  } @else {
+    <p>Checking the API…</p>
+  }
+</main>
+<router-outlet />

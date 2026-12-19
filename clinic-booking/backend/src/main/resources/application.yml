@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: clinic-api
+  datasource:
+    # Defaults match docker-compose.yml; override with env vars in other environments.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/clinic}
+    username: ${DB_USERNAME:clinic}
+    password: ${DB_PASSWORD:clinic}
+  jpa:
+    # Flyway owns the schema. Hibernate only checks that the entities match it.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: 8080
